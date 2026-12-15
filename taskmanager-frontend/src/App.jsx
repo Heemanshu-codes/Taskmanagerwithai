@@ -11,7 +11,7 @@ export default function App() {
 
   const handleLoginSuccess = (userRole) => {
     setToken(localStorage.getItem("token") || "");
-    setRole(userRole || "");
+    setRole(userRole || localStorage.getItem("role") || "USER");
     setPage("dashboard");
   };
 
@@ -22,12 +22,10 @@ export default function App() {
     setPage("login");
   };
 
-  // Jab Login page ke Register link par click hoga -> Register page khulega
   if (page === "register") {
     return <Register onSwitchToLogin={() => setPage("login")} />;
   }
 
-  // Default Login page (jisme Register link pass kiya gaya hai)
   if (!token || page === "login") {
     return (
       <Login
@@ -37,10 +35,17 @@ export default function App() {
     );
   }
 
-  // Role check: ADMIN -> Admin Dashboard | Otherwise -> UserDashboard
   if (role.toUpperCase() === "ADMIN") {
     return <Dashboard onLogout={handleLogout} />;
   }
 
-  return <UserDashboard onLogout={handleLogout} />;
+  return (
+    <UserDashboard
+      user={{
+        id: localStorage.getItem("userId"),
+        name: localStorage.getItem("userName") || "User",
+      }}
+      onLogout={handleLogout}
+    />
+  );
 }
