@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+
 export default function Register({ onSwitchToLogin }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -15,7 +17,7 @@ export default function Register({ onSwitchToLogin }) {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8080/api/users/register", {
+      const res = await fetch(`${API_URL}/api/users/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password, role }),
@@ -28,7 +30,7 @@ export default function Register({ onSwitchToLogin }) {
         setError("Registration failed! Email may already exist.");
       }
     } catch {
-      setError("Cannot connect to backend (check port 8080).");
+      setError("Cannot connect to backend.");
     } finally {
       setLoading(false);
     }
