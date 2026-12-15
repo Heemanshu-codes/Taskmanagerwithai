@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const API_BASE = "https://taskmanagerwithai.onrender.com";
+
 export default function Dashboard({ onLogout }) {
   const [tasks, setTasks] = useState([]);
   const [users, setUsers] = useState([]);
@@ -16,8 +18,8 @@ export default function Dashboard({ onLogout }) {
 
   const fetchData = async () => {
     const [taskRes, userRes] = await Promise.all([
-      fetch("http://localhost:8080/api/tasks", { headers: authHeaders }),
-      fetch("http://localhost:8080/api/users", { headers: authHeaders }),
+      fetch(`${API_BASE}/api/tasks`, { headers: authHeaders }),
+      fetch(`${API_BASE}/api/users`, { headers: authHeaders }),
     ]);
     if (taskRes.ok) setTasks(await taskRes.json());
     if (userRes.ok) setUsers(await userRes.json());
@@ -34,7 +36,7 @@ export default function Dashboard({ onLogout }) {
 
   const handleAddTask = async (e) => {
     e.preventDefault();
-    const res = await fetch("http://localhost:8080/api/tasks", {
+    const res = await fetch(`${API_BASE}/api/tasks`, {
       method: "POST",
       headers: authHeaders,
       body: JSON.stringify({ title, description }),
@@ -51,14 +53,14 @@ export default function Dashboard({ onLogout }) {
   const handleAssign = async (taskId) => {
     if (!selectedUserId) return alert("Select a user first!");
     const res = await fetch(
-      `http://localhost:8080/api/assign/task/${taskId}/user/${selectedUserId}`,
+      `${API_BASE}/api/assign/task/${taskId}/user/${selectedUserId}`,
       { method: "POST", headers: authHeaders }
     );
     if (res.ok) showNotice(`Task #${taskId} assigned to User #${selectedUserId}!`);
   };
 
   const handleDelete = async (taskId) => {
-    const res = await fetch(`http://localhost:8080/api/tasks/${taskId}`, {
+    const res = await fetch(`${API_BASE}/api/tasks/${taskId}`, {
       method: "DELETE",
       headers: authHeaders,
     });
